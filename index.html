@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Hosting</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            /* Fondo degradado */
+            background: linear-gradient(to bottom, black, blue);
+        }
+        .login-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            text-align: center;
+            color: white;
+            width: 300px;
+        }
+        .login-box h2 {
+            margin-bottom: 20px;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+        }
+        .login-box input[type="submit"] {
+            background: blue;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .login-box input[type="submit"]:hover {
+            background: navy;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="login-box">
+    <h2>Iniciar Sesión</h2>
+    <form id="loginForm">
+      <input type="text" id="usuario" placeholder="Usuario" required>
+      <input type="password" id="password" placeholder="Contraseña" required>
+      <input type="submit" value="Entrar">
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      // Tomar valores
+      const usuario = document.getElementById("usuario").value;
+      const password = document.getElementById("password").value;
+      
+      // Guardar en localStorage
+      localStorage.setItem("usuario", usuario);
+      localStorage.setItem("password", password);
+      
+      // Redirigir a perfil.html
+      window.location.href = "perfil.html";
+    });
+  </script>
+    
+</body>
+</html>

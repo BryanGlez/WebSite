@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, black, blue);
+      color: white;
+      text-align: center;
+    }
+    .perfil-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      width: 350px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(90deg, #003366, #0066cc);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #0055aa, #0099ff);
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.7);
+    }
+  </style>
+
+</head>
+<body>
+
+      <div class="perfil-box">
+    <h2>Bienvenido</h2>
+    <p><strong>Usuario:</strong> <span id="mostrarUsuario"></span></p>
+    <p><strong>Contraseña:</strong> <span id="mostrarPassword"></span></p>
+    <button id="cerrarSesion">Cerrar Sesión</button>
+  </div>
+
+  <script>
+    // Recuperar datos guardados
+    const usuario = localStorage.getItem("usuario");
+    const password = localStorage.getItem("password");
+
+    // Verificar si hay datos, si no hay redirigir al inicio
+    if (!usuario || !password) {
+      window.location.href = "index.html";
+    }
+
+    // Mostrar datos en la página
+    document.getElementById("mostrarUsuario").textContent = usuario;
+    document.getElementById("mostrarPassword").textContent = password;
+
+    // Botón de cerrar sesión
+    document.getElementById("cerrarSesion").addEventListener("click", function() {
+      localStorage.clear(); // Borrar todo
+      window.location.href = "index.html"; // Volver al login
+    });
+  </script>
+    
+</body>
+</html>
